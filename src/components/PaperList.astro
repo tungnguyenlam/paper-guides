@@ -1,0 +1,31 @@
+---
+// Lists the guides of one language, newest first.
+import { getCollection } from 'astro:content';
+
+interface Props { lang: 'vi' | 'en' }
+const { lang } = Astro.props;
+const prefix = lang === 'en' ? 'en/papers/' : 'papers/';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const papers = (await getCollection('docs', (e) => e.id.startsWith(prefix)))
+	.sort((a, b) => (b.data.published ?? '').localeCompare(a.data.published ?? ''));
+const t = lang === 'en'
+	? { none: 'No guides yet.', draft: 'AI draft', reviewed: 'reviewed' }
+	: { none: 'Chưa có bài nào.', draft: 'bản nháp AI', reviewed: 'đã duyệt' };
+---
+{papers.length === 0 ? <p>{t.none}</p> : (
+	<ul class="paper-list">
+		{papers.map((p) => (
+			<li>
+				<a href={`${base}/${p.id}/`}><strong>{p.data.title}</strong></a>
+				<span class="meta"> · arXiv {p.data.arxiv} · {p.data.published} · {p.data.status === 'reviewed' ? t.reviewed : t.draft}</span>
+				{p.data.description && <p>{p.data.description}</p>}
+			</li>
+		))}
+	</ul>
+)}
+<style>
+	.paper-list { list-style: none; padding: 0; }
+	.paper-list li { margin-bottom: 1.25rem; }
+	.meta { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+	.paper-list p { margin: 0.25rem 0 0; }
+</style>
