@@ -1,31 +1,78 @@
 ---
-// Lists the guides of one language, newest first.
+// Lists the guides of one language as editorial cards, newest first.
 import { getCollection } from 'astro:content';
 
-interface Props { lang: 'vi' | 'en' }
+interface Props {
+	lang: 'vi' | 'en';
+}
 const { lang } = Astro.props;
 const prefix = lang === 'en' ? 'en/papers/' : 'papers/';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const papers = (await getCollection('docs', (e) => e.id.startsWith(prefix)))
-	.sort((a, b) => (b.data.published ?? '').localeCompare(a.data.published ?? ''));
-const t = lang === 'en'
-	? { none: 'No guides yet.', draft: 'AI draft', reviewed: 'reviewed' }
-	: { none: 'Chưa có bài nào.', draft: 'bản nháp AI', reviewed: 'đã duyệt' };
+const papers = (await getCollection('docs', (e) => e.id.startsWith(prefix))).sort((a, b) =>
+	(b.data.published ?? '').localeCompare(a.data.published ?? ''),
+);
+
+const t =
+	lang === 'en'
+		? {
+				emptyTitle: 'First guides are on the way',
+				emptyBody:
+					'No paper guides have been published yet. Start with the reading guide above to see how each walkthrough is structured, or request a paper from Hermes.',
+				readGuide: 'Read the guide',
+				guideHref: `${base}/en/how-to-read/`,
+				draft: 'AI draft',
+				reviewed: 'Reviewed',
+				readPaper: 'Read walkthrough',
+			}
+		: {
+				emptyTitle: 'Những bài đầu tiên đang được chuẩn bị',
+				emptyBody:
+					'Chưa có bài hướng dẫn nào được xuất bản. Bạn có thể đọc trước mục Hướng dẫn đọc để nắm cấu trúc 12 phần của mỗi bài, hoặc nhắn Hermes để yêu cầu một paper.',
+				readGuide: 'Xem hướng dẫn đọc',
+				guideHref: `${base}/how-to-read/`,
+				draft: 'Bản nháp AI',
+				reviewed: 'Đã duyệt',
+				readPaper: 'Đọc bài',
+			};
 ---
-{papers.length === 0 ? <p>{t.none}</p> : (
-	<ul class="paper-list">
-		{papers.map((p) => (
-			<li>
-				<a href={`${base}/${p.id}/`}><strong>{p.data.title}</strong></a>
-				<span class="meta"> · arXiv {p.data.arxiv} · {p.data.published} · {p.data.status === 'reviewed' ? t.reviewed : t.draft}</span>
-				{p.data.description && <p>{p.data.description}</p>}
-			</li>
-		))}
-	</ul>
-)}
-<style>
-	.paper-list { list-style: none; padding: 0; }
-	.paper-list li { margin-bottom: 1.25rem; }
-	.meta { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
-	.paper-list p { margin: 0.25rem 0 0; }
-</style>
+
+{
+	papers.length === 0 ? (
+		<div class="pg-empty not-content">
+			<div class="pg-empty__icon" aria-hidden="true">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+					<path d="M9 7h6" />
+					<path d="M9 11h4" />
+				</svg>
+			</div>
+			<h3 class="pg-empty__title">{t.emptyTitle}</h3>
+			<p class="pg-empty__body">{t.emptyBody}</p>
+			<a class="pg-empty__link" href={t.guideHref}>
+				{t.readGuide} <span aria-hidden="true">→</span>
+			</a>
+		</div>
+	) : (
+		<div class="pg-paper-grid not-content">
+			{papers.map((p) => {
+				const isReviewed = p.data.status === 'reviewed';
+				return (
+					<a class="pg-card" href={`${base}/${p.id}/`}>
+						<div class="pg-card__meta">
+							{p.data.arxiv && <span class="pg-badge pg-badge--mono">arXiv:{p.data.arxiv}</span>}
+							{p.data.published && <span class="pg-card__date">{p.data.published}</span>}
+							<span class:list={['pg-badge', isReviewed ? 'pg-badge--reviewed' : 'pg-badge--draft']}>
+								{isReviewed ? t.reviewed : t.draft}
+							</span>
+						</div>
+						<h3 class="pg-card__title">{p.data.title}</h3>
+						{p.data.description && <p class="pg-card__desc">{p.data.description}</p>}
+						<span class="pg-card__cta">
+							{t.readPaper} <span aria-hidden="true">→</span>
+						</span>
+					</a>
+				);
+			})}
+		</div>
+	)
+}

@@ -1,0 +1,293 @@
+---
+const { entry, lang } = Astro.locals.starlightRoute;
+const { title, arxiv, paperTitle, authors, published, status } = entry.data;
+const isEn = lang === 'en';
+const isPaper = Boolean(arxiv);
+
+const absUrl = arxiv ? `https://arxiv.org/abs/${arxiv}` : '';
+const pdfUrl = arxiv ? `https://arxiv.org/pdf/${arxiv}` : '';
+const htmlUrl = arxiv ? `https://arxiv.org/html/${arxiv}` : '';
+const packUrl = arxiv
+	? `https://github.com/tungnguyenlam/paper-guides/blob/main/research/${arxiv}/pack.md`
+	: '';
+
+const t = isEn
+	? {
+			paperLabel: 'Original paper',
+			draft: 'AI draft',
+			reviewed: 'Reviewed',
+			abs: 'arXiv abstract',
+			pdf: 'PDF',
+			html: 'HTML',
+			pack: 'Research pack',
+			sideBySide: 'Read side by side',
+			closePanel: 'Close',
+			openNewTab: 'Open in new tab',
+			resizeHint: 'Drag to resize',
+			fallbackPrefix: 'If the paper does not load here,',
+			fallbackLink: 'open it in a new tab',
+			published: 'Guide date',
+			closeAria: 'Close original paper panel',
+			modePdf: 'PDF',
+			modeHtml: 'HTML',
+			readingSide: 'Side-by-side reader',
+			modeSwitchAria: 'Paper view mode',
+		}
+	: {
+			paperLabel: 'Paper gốc',
+			draft: 'Bản nháp AI',
+			reviewed: 'Đã duyệt',
+			abs: 'Trang arXiv',
+			pdf: 'PDF',
+			html: 'HTML',
+			pack: 'Research pack',
+			sideBySide: 'Đọc song song',
+			closePanel: 'Đóng',
+			openNewTab: 'Mở tab mới',
+			resizeHint: 'Kéo để đổi rộng',
+			fallbackPrefix: 'Nếu khung xem bị chặn,',
+			fallbackLink: 'mở paper ở tab mới',
+			published: 'Ngày viết',
+			closeAria: 'Đóng khung xem paper gốc',
+			modePdf: 'PDF',
+			modeHtml: 'HTML',
+			readingSide: 'Đọc paper song song',
+			modeSwitchAria: 'Chế độ xem paper',
+		};
+
+const isReviewed = status === 'reviewed';
+---
+
+<h1 id="_top">{title}</h1>
+
+{isPaper && (
+	<>
+		<section class="pg-paper-card not-content" aria-label={t.paperLabel}>
+			<div class="pg-paper-card__top">
+				<span class="pg-paper-card__eyebrow">{t.paperLabel}</span>
+				<div class="pg-paper-card__badges">
+					<span class="pg-badge pg-badge--mono">arXiv:{arxiv}</span>
+					{published && (
+						<span class="pg-badge pg-badge--neutral" title={t.published}>
+							{published}
+						</span>
+					)}
+					<span class:list={['pg-badge', isReviewed ? 'pg-badge--reviewed' : 'pg-badge--draft']}>
+						{isReviewed ? t.reviewed : t.draft}
+					</span>
+				</div>
+			</div>
+
+			{paperTitle && <p class="pg-paper-card__title">{paperTitle}</p>}
+			{authors && <p class="pg-paper-card__authors">{authors}</p>}
+
+			<div class="pg-paper-card__actions">
+				<button
+					type="button"
+					class="pg-btn pg-btn--primary pg-paper-toggle"
+					data-pg-open-paper
+					aria-expanded="false"
+					aria-controls="pg-paper-panel"
+				>
+					<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<rect x="3" y="4" width="18" height="16" rx="2" />
+						<line x1="12" y1="4" x2="12" y2="20" />
+					</svg>
+					<span>{t.sideBySide}</span>
+				</button>
+
+				<div class="pg-paper-card__links">
+					<a class="pg-btn pg-btn--ghost" href={absUrl} target="_blank" rel="noopener noreferrer">
+						{t.abs}
+					</a>
+					<a class="pg-btn pg-btn--ghost" href={pdfUrl} target="_blank" rel="noopener noreferrer">
+						{t.pdf}
+						<span class="pg-ext" aria-hidden="true">↗</span>
+					</a>
+					<a class="pg-btn pg-btn--ghost" href={htmlUrl} target="_blank" rel="noopener noreferrer">
+						{t.html}
+						<span class="pg-ext" aria-hidden="true">↗</span>
+					</a>
+					<a class="pg-btn pg-btn--ghost" href={packUrl} target="_blank" rel="noopener noreferrer">
+						{t.pack}
+						<span class="pg-ext" aria-hidden="true">↗</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<aside
+			id="pg-paper-panel"
+			class="pg-paper-panel not-content"
+			hidden
+			aria-label={t.readingSide}
+			data-pdf-url={pdfUrl}
+			data-html-url={htmlUrl}
+		>
+			<div class="pg-paper-panel__resize" data-pg-resize title={t.resizeHint} aria-hidden="true"></div>
+			<header class="pg-paper-panel__header">
+				<div class="pg-paper-panel__meta">
+					<span class="pg-paper-panel__id">arXiv:{arxiv}</span>
+					<div class="pg-paper-panel__modes" role="tablist" aria-label={t.modeSwitchAria}>
+						<button type="button" role="tab" class="pg-mode-btn is-active" aria-selected="true" data-pg-mode="html">
+							{t.modeHtml}
+						</button>
+						<button type="button" role="tab" class="pg-mode-btn" aria-selected="false" data-pg-mode="pdf">
+							{t.modePdf}
+						</button>
+					</div>
+				</div>
+				<div class="pg-paper-panel__controls">
+					<a
+						class="pg-icon-btn"
+						href={htmlUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						data-pg-external
+						title={t.openNewTab}
+						aria-label={t.openNewTab}
+					>
+						<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M14 3h7v7" />
+							<path d="M10 14 21 3" />
+							<path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+						</svg>
+					</a>
+					<button
+						type="button"
+						class="pg-icon-btn"
+						data-pg-close-paper
+						aria-label={t.closeAria}
+						title={t.closePanel}
+					>
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M18 6 6 18" />
+							<path d="m6 6 12 12" />
+						</svg>
+					</button>
+				</div>
+			</header>
+
+			<div class="pg-paper-panel__frame-wrap">
+				<iframe
+					class="pg-paper-panel__iframe"
+					title={`${paperTitle ?? title} (${arxiv})`}
+					data-pg-iframe
+					loading="lazy"
+					referrerpolicy="no-referrer"
+				></iframe>
+			</div>
+
+			<footer class="pg-paper-panel__footer">
+				<span>
+					{t.fallbackPrefix}{' '}
+					<a href={htmlUrl} target="_blank" rel="noopener noreferrer" data-pg-fallback-link>
+						{t.fallbackLink} ↗
+					</a>
+				</span>
+			</footer>
+		</aside>
+
+		<script is:inline>
+			(() => {
+				const openBtn = document.querySelector('[data-pg-open-paper]');
+				const panel = document.getElementById('pg-paper-panel');
+				if (!openBtn || !panel) return;
+
+				// Escape Starlight's `.main-pane { isolation: isolate }` stacking context.
+				if (panel.parentElement !== document.body) {
+					document.body.appendChild(panel);
+				}
+
+				const iframe = panel.querySelector('[data-pg-iframe]');
+				const closeBtn = panel.querySelector('[data-pg-close-paper]');
+				const extLink = panel.querySelector('[data-pg-external]');
+				const fallbackLink = panel.querySelector('[data-pg-fallback-link]');
+				const resizeHandle = panel.querySelector('[data-pg-resize]');
+				const modeBtns = Array.from(panel.querySelectorAll('[data-pg-mode]'));
+				const pdfUrl = panel.getAttribute('data-pdf-url') || '';
+				const htmlUrl = panel.getAttribute('data-html-url') || '';
+
+				let activeMode = 'html';
+				let loadedMode = null;
+
+				function urlFor(mode) {
+					return mode === 'pdf' ? `${pdfUrl}#navpanes=0&view=FitH` : htmlUrl;
+				}
+
+				function externalUrlFor(mode) {
+					return mode === 'pdf' ? pdfUrl : htmlUrl;
+				}
+
+				function setMode(mode) {
+					activeMode = mode;
+					const extUrl = externalUrlFor(mode);
+					for (const btn of modeBtns) {
+						const selected = btn.getAttribute('data-pg-mode') === mode;
+						btn.classList.toggle('is-active', selected);
+						btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+					}
+					if (extLink) extLink.setAttribute('href', extUrl);
+					if (fallbackLink) fallbackLink.setAttribute('href', extUrl);
+					if (!panel.hidden && iframe && loadedMode !== mode) {
+						iframe.setAttribute('src', urlFor(mode));
+						loadedMode = mode;
+					}
+				}
+
+				function openPanel() {
+					panel.hidden = false;
+					document.documentElement.classList.add('pg-paper-open');
+					openBtn.setAttribute('aria-expanded', 'true');
+					if (iframe && loadedMode !== activeMode) {
+						iframe.setAttribute('src', urlFor(activeMode));
+						loadedMode = activeMode;
+					}
+				}
+
+				function closePanel() {
+					panel.hidden = true;
+					document.documentElement.classList.remove('pg-paper-open');
+					openBtn.setAttribute('aria-expanded', 'false');
+					openBtn.focus();
+				}
+
+				openBtn.addEventListener('click', () => {
+					if (panel.hidden) openPanel();
+					else closePanel();
+				});
+				closeBtn?.addEventListener('click', closePanel);
+				for (const btn of modeBtns) {
+					btn.addEventListener('click', () => setMode(btn.getAttribute('data-pg-mode') || 'html'));
+				}
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape' && !panel.hidden) closePanel();
+				});
+
+				// Drag-to-resize on desktop
+				if (resizeHandle) {
+					let dragging = false;
+					const onMove = (e) => {
+						if (!dragging) return;
+						const w = Math.max(360, Math.min(window.innerWidth * 0.65, window.innerWidth - e.clientX));
+						document.documentElement.style.setProperty('--pg-paper-width', `${Math.round(w)}px`);
+					};
+					const stop = () => {
+						if (!dragging) return;
+						dragging = false;
+						document.documentElement.classList.remove('pg-resizing');
+						window.removeEventListener('pointermove', onMove);
+						window.removeEventListener('pointerup', stop);
+					};
+					resizeHandle.addEventListener('pointerdown', (e) => {
+						dragging = true;
+						document.documentElement.classList.add('pg-resizing');
+						e.preventDefault();
+						window.addEventListener('pointermove', onMove);
+						window.addEventListener('pointerup', stop);
+					});
+				}
+			})();
+		</script>
+	</>
+)}

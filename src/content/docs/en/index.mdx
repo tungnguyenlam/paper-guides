@@ -1,15 +1,29 @@
 ---
 title: Paper Guides
-description: Detailed walkthroughs of ML papers, written by AI, readable in Vietnamese and English.
+description: Detailed, tutor-style walkthroughs of ML papers in Vietnamese and English.
+tableOfContents: false
 ---
 import PaperList from '../../../components/PaperList.astro';
 
-Each guide walks through one paper end to end: the problem, the method, the derivations, the experiments and self-check questions. Switch to Vietnamese with the language picker at the top.
+<div class="pg-hero not-content">
+	<span class="pg-hero__eyebrow">Bilingual ML reading notes · Việt / English</span>
+	<p class="pg-hero__lead">
+		Every guide walks through one ML paper end to end — motivation, step-by-step derivations, worked numbers, experimental evidence, and self-check questions.
+	</p>
+	<div class="pg-hero__actions">
+		<a class="pg-btn pg-btn--primary" href="/paper-guides/en/how-to-read/">
+			How to read <span aria-hidden="true">→</span>
+		</a>
+		<span class="pg-hero__meta">Open the original paper side by side from any guide · switch language at top right</span>
+	</div>
+</div>
 
-:::caution[AI-written drafts]
-Guides are written by Gemini from notes Qwen extracts from the paper, then checked automatically for numbers and concepts. A guide marked **AI draft** has not been reviewed by a person and may contain mistakes.
+:::caution[About AI-written drafts]
+Each guide is drafted by **Gemini** from a sourced research pack extracted by **Qwen** (`research/<id>/pack.md`), then checked automatically for numbers and concepts. Pages marked **AI draft** have not been reviewed by a human yet — always cross-check with the original paper before citing.
 :::
 
-## Guides
+<div class="pg-section-head">
+	<h2>Latest guides</h2>
+</div>
 
 <PaperList lang="en" />
