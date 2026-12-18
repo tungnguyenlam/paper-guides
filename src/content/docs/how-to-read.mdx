@@ -1,0 +1,96 @@
+---
+title: Hướng dẫn đọc
+description: Cách đọc một bài Paper Guide hiệu quả — cấu trúc 12 phần, ý nghĩa các hộp ghi chú, lộ trình đọc song song paper gốc và quy trình tạo bài.
+---
+
+Một paper ML 15 trang thường dồn rất nhiều bước suy luận vào vài dòng chữ. **Paper Guides** được viết như một gia sư ngồi cạnh bạn: giải thích **tại sao trước khi đi vào cách làm**, không giấu bước biến đổi nào, kiểm tra lại từng con số, chỉ ra chỗ người đọc hay hiểu nhầm và cho bạn câu hỏi tự kiểm tra ở cuối.
+
+Trang này giúp bạn tận dụng tối đa mỗi bài — dù bạn đang đọc lướt để nắm ý chính hay đọc sâu để tự cài đặt và phản biện.
+
+---
+
+## 1. Cấu trúc 12 phần của mỗi bài
+
+Mọi bài hướng dẫn đều đi theo cùng một khung 12 phần để bạn biết chính xác mình đang ở đâu và có thể nhảy nhanh tới phần cần xem:
+
+| Phần | Nội dung | Nên dùng khi nào |
+| :---: | :--- | :--- |
+| **1–2** | Phạm vi, thông tin paper & Mục lục | Nắm nhanh bài toán và kết quả chính trong 2 phút. |
+| **3** | Bối cảnh & Motivation (kèm sơ đồ `flowchart TD`) | Hiểu các hướng cũ tắc ở đâu và **3 đóng góp cốt lõi**. |
+| **4** | Kiến thức nền cần có | Ôn nhanh khái niệm tiên quyết *đúng phần paper dùng*. |
+| **5** | Phương pháp (từng thành phần + `flowchart LR`) | Đọc kỹ kiến trúc, tensor shape và lý do thiết kế. |
+| **6** | Chứng minh / Lập luận chi tiết | Theo từng dòng `\begin{aligned}`, có giải thích lý do mỗi bước. |
+| **7** | Ví dụ tính tay (**Ví dụ minh hoạ**) | Thấy cơ chế chạy thật với con số nhỏ, có bước kiểm tra ✓. |
+| **8** | Thí nghiệm | Đọc bảng số có trích nguồn (`§`, Table), hiểu kết quả chứng minh điều gì. |
+| **9–10** | Hạn chế, câu hỏi mở & So sánh tổng hợp | Phản biện paper và đặt nó cạnh các phương pháp gần nhất. |
+| **11–12** | Cheat sheet & Mini-Quiz (`<details>`) | Ôn lại ký hiệu, công thức then chốt và tự kiểm tra hiểu bài. |
+
+---
+
+## 2. Ba loại hộp ghi chú
+
+Trong mỗi bài, bạn sẽ gặp ba hộp màu khác nhau. Đừng lướt qua chúng — đây là những chỗ cô đọng nhất:
+
+> **Câu hỏi sâu:** Những câu hỏi kiểm tra trực giác hoặc mở rộng tư duy — thường là thứ khiến bạn thực sự hiểu *vì sao* tác giả phải thiết kế như vậy thay vì cách hiển nhiên hơn. Hãy dừng 15 giây tự trả lời trước khi đọc tiếp.
+
+> **Bẫy thường gặp:** (1) Những hiểu nhầm phổ biến về ký hiệu, giả thiết hoặc cách diễn giải kết quả; (2) những lỗi bạn rất dễ mắc khi đọc paper nhanh hoặc cài đặt lại mô hình.
+
+> **Bài học rút ra:** Chốt lại một câu ngắn gọn cho cả mục lớn trước khi chuyển sang phần kế tiếp. Nếu đọc xong một mục mà chưa tóm tắt được ý này bằng lời của mình, hãy quay lại đọc lướt sơ đồ.
+
+---
+
+## 3. Lộ trình đọc khuyên dùng
+
+Thay vì đọc tuyến tính từ dòng đầu đến dòng cuối một mạch, cách hiệu quả hơn cho bài dài 5.000–9.000 từ là chia làm **5 lượt ngắn**:
+
+1. **Lượt 1 — Nắm bức tranh lớn (5 phút).** Đọc phần **1** và **3** (Motivation + sơ đồ hướng cũ + 3 đóng góp). Lúc này bạn chưa cần hiểu công thức.
+2. **Lượt 2 — Đọc song song với paper gốc (20–30 phút).** Ở thẻ **Paper gốc** ngay dưới tiêu đề, bấm **Đọc song song** (trên màn hình rộng) để mở bản **HTML** hoặc **PDF** từ arXiv ngay bên phải. Vừa đọc phần **5 (Phương pháp)**, vừa liếc hình vẽ và phương trình gốc để khớp ký hiệu.
+3. **Lượt 3 — Bám sát chứng minh & tính tay (15–20 phút).** Đọc phần **6** và **7**. Lấy giấy nháp tự tính lại ví dụ minh hoạ — chỉ cần tự tay ra đúng kết quả một lần, cơ chế sẽ nhớ rất lâu.
+4. **Lượt 4 — Đọc bằng chứng thực nghiệm (10 phút).** Vào phần **8**, kiểm tra từng con số so với baseline, xem ablation cho biết thành phần nào thật sự tạo ra mức cải thiện, rồi đọc phần **9–10**.
+5. **Lượt 5 — Chốt kiến thức (5–10 phút).** Làm hết **Mini-Quiz** ở phần **12** *trước khi* bấm mở đáp án, rồi lưu lại bảng ký hiệu ở **Cheat sheet (11)**.
+
+---
+
+## 4. Nhãn "Bản nháp AI" vs "Đã duyệt" & quy trình tạo bài
+
+Mỗi bài được sản xuất qua bốn bước tách biệt nhằm giảm tối đa lỗi bịa số:
+
+<div class="pg-pipeline not-content">
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">BƯỚC 01</div>
+		<div class="pg-pipeline__label">Research pack</div>
+		<div class="pg-pipeline__desc">Qwen4 (qua Hermes) trích số liệu, công thức và nguồn (§, Table) vào <code>research/&lt;id&gt;/pack.md</code>.</div>
+	</div>
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">BƯỚC 02</div>
+		<div class="pg-pipeline__label">Viết bản Việt</div>
+		<div class="pg-pipeline__desc">Gemini Helium viết hướng dẫn 12 phần, chỉ được dùng số từ research pack.</div>
+	</div>
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">BƯỚC 03</div>
+		<div class="pg-pipeline__label">Rà soát tự động</div>
+		<div class="pg-pipeline__desc">Đối chiếu từng con số với pack và kiểm tra lỗi khái niệm, sửa tối đa 2 vòng.</div>
+	</div>
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">BƯỚC 04</div>
+		<div class="pg-pipeline__label">Dịch tiếng Anh</div>
+		<div class="pg-pipeline__desc">Chuyển ngữ phần văn xuôi, giữ nguyên cấu trúc, công thức và sơ đồ.</div>
+	</div>
+</div>
+
+- **Bản nháp AI (`draft`):** Trạng thái mặc định của mọi bài mới xuất bản. Đã qua bước kiểm tra tự động nhưng **chưa có người đọc duyệt** — vẫn có thể còn sai sót nhỏ về cách diễn giải.
+- **Đã duyệt (`reviewed`):** Chỉ chủ repo mới gắn nhãn này sau khi đã tự đọc đối chiếu với paper gốc.
+
+Mọi bài đều có liên kết tới **Research pack** trên GitHub để bạn kiểm tra ngược từng con số bất kỳ lúc nào.
+
+---
+
+## 5. Cách yêu cầu một bài mới
+
+Nếu bạn muốn thêm hướng dẫn cho một paper trên arXiv, chỉ cần nhắn **Hermes**:
+
+```text
+viết 2612.29375
+```
+
+Thay `2612.29375` bằng mã arXiv của paper. Yêu cầu sẽ được xếp hàng đợi; khi bài hoàn tất, cả hai bản Việt và Anh sẽ xuất hiện ở trang chủ và trong thanh bên.

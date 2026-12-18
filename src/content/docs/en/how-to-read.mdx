@@ -1,0 +1,96 @@
+---
+title: How to read
+description: How to get the most out of a Paper Guide — the 12-part structure, what each callout means, a recommended reading flow, and how guides are produced.
+---
+
+A 15-page ML paper often compresses years of reasoning into a few dense lines. **Paper Guides** is written like a tutor sitting next to you: **why before how**, no hidden algebra steps, every number sourced, common confusions predicted, and a self-check quiz at the end.
+
+This page shows how each guide is organized and how to pair it with the original paper without burning through your evening.
+
+---
+
+## 1. The 12-part structure
+
+Every walkthrough follows the same twelve sections so you always know where you are and can jump directly to what you need:
+
+| Part | What is inside | Best used for |
+| :---: | :--- | :--- |
+| **1–2** | Scope, paper info & Table of Contents | Grasping the problem and headline result in 2 minutes. |
+| **3** | Context & Motivation (`flowchart TD`) | Seeing where prior work breaks and the **3 core contributions**. |
+| **4** | Background you need | Refreshing only the prerequisites *this paper* actually uses. |
+| **5** | Method (per component + `flowchart LR`) | Following architecture, tensor shapes, and design rationale. |
+| **6** | Derivations / Detailed proofs | Reading `\begin{aligned}` line by line with the reason for each step. |
+| **7** | Worked example (**Ví dụ minh hoạ**) | Running the core mechanism on tiny concrete numbers, ending with ✓. |
+| **8** | Experiments | Reading sourced result tables (`§`, Table) and what each result proves. |
+| **9–10** | Limitations, open questions & Comparison | Critiquing the paper beside its closest prior methods. |
+| **11–12** | Cheat sheet & Mini-Quiz (`<details>`) | Reviewing notation, key equations, and testing your understanding. |
+
+---
+
+## 2. Three kinds of callouts
+
+You will spot three color-coded callout boxes throughout every guide. Do not skip them — they carry the highest signal per sentence:
+
+> **Deep question:** Intuition checks and follow-up questions that push you to explain *why* the authors picked this design over a simpler alternative. Pause for 15 seconds and answer in your head before reading on.
+
+> **Common pitfalls:** (1) Subtle misreadings of notation, assumptions, or experimental claims; (2) mistakes that are easy to make when skimming the paper or reimplementing the method.
+
+> **Takeaway:** A compact anchor that closes each major section and bridges to the next one. If you finish a section and cannot state the takeaway in your own words, glance back at the diagram first.
+
+---
+
+## 3. Recommended reading flow
+
+Rather than plowing straight through 5,000–9,000 words in one sitting, try **five short passes**:
+
+1. **Pass 1 — Big picture (5 min).** Read parts **1** and **3** (motivation, prior-work flowchart, and three contributions). Ignore equations for now.
+2. **Pass 2 — Method side by side (20–30 min).** On the **Original paper** card beneath the guide title, click **Read side by side** on a wide screen to open arXiv's **HTML** or **PDF** right next to the guide. Match the guide's explanation in part **5** against the original figures and equations.
+3. **Pass 3 — Derivations & toy numbers (15–20 min).** Walk through parts **6** and **7**. Redo the worked example on scratch paper once — getting the final number yourself locks in the mechanism.
+4. **Pass 4 — Evidence & critique (10 min).** Read part **8** for what the ablations and baselines actually rule in or out, then skim parts **9–10** for limitations and comparison tables.
+5. **Pass 5 — Lock it in (5–10 min).** Answer every **Mini-Quiz** question in part **12** *before* opening the `<details>` box, then bookmark the **Cheat sheet (11)** for notation.
+
+---
+
+## 4. "AI draft" vs "Reviewed" & how guides are made
+
+Each guide goes through a four-stage split pipeline designed to prevent hallucinated numbers:
+
+<div class="pg-pipeline not-content">
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">STEP 01</div>
+		<div class="pg-pipeline__label">Research pack</div>
+		<div class="pg-pipeline__desc">Qwen4 (via Hermes) extracts every number, formula, and source (§, Table) into <code>research/&lt;id&gt;/pack.md</code>.</div>
+	</div>
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">STEP 02</div>
+		<div class="pg-pipeline__label">Vietnamese draft</div>
+		<div class="pg-pipeline__desc">Gemini Helium writes the 12-part guide using only numbers verified in the pack.</div>
+	</div>
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">STEP 03</div>
+		<div class="pg-pipeline__label">Automated review</div>
+		<div class="pg-pipeline__desc">Numbers are cross-checked against the pack and concepts are reviewed automatically (up to 2 rounds).</div>
+	</div>
+	<div class="pg-pipeline__step">
+		<div class="pg-pipeline__num">STEP 04</div>
+		<div class="pg-pipeline__label">English translation</div>
+		<div class="pg-pipeline__desc">Prose is translated while structure, math, numbers, and diagrams remain identical.</div>
+	</div>
+</div>
+
+- **AI draft (`draft`):** The default status for every newly published guide. It has passed automated checks, but **no human has reviewed it yet**, so subtle interpretive mistakes are still possible.
+- **Reviewed (`reviewed`):** Only the repository owner sets this status after checking the guide against the paper.
+
+Every guide also links directly to its **Research pack** on GitHub so you can trace any number back to the source.
+
+---
+
+## 5. How to request a guide
+
+To queue a new walkthrough for an arXiv paper, message **Hermes**:
+
+```text
+viết 2612.29375
+```
+
+Replace `2612.29375` with the paper's arXiv ID. Once the pipeline finishes, both the Vietnamese and English guides appear on the home page and in the sidebar.
