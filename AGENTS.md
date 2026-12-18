@@ -48,7 +48,8 @@ Slug: short kebab-case name + arXiv id with a dash, e.g. `wamology-2612-29375`.
    - Send one consolidated list of concrete fixes with `t3_send` to the same thread; wait; pull.
 5. **Translate (Operator).** Write `src/content/docs/en/papers/<slug>.md`: same frontmatter (translate title, description, banner), structure, headings, formulas and
    diagrams; translate prose only; never change numbers or math.
-6. **Publish (Operator).** `npm run check` must pass on the VPS. Fast-forward `main`, push, confirm the page is live
+   Callouts: VI `**Câu hỏi sâu:**` / `**Bẫy thường gặp:**` / `**Bài học rút ra:**` → EN `**Deep question:**` / `**Common pitfalls:**` / `**Takeaway:**` (exact labels; the site styles them, see README).
+6. **Publish (Operator).** `git fetch origin && git merge --no-edit origin/main` into the guide branch (main may have moved; never rebase or force-push), then `npm run check` must pass on the VPS. Fast-forward `main` to the guide branch, push, confirm the page is live
    (`curl -sf https://tungnguyenlam.github.io/paper-guides/papers/<slug>/` after the deploy), mark the queue item
    done, and reply to the owner with both links.
 
