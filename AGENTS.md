@@ -49,9 +49,12 @@ Slug: short kebab-case name + arXiv id with a dash, e.g. `wamology-2612-29375`.
 5. **Translate (Operator).** Write `src/content/docs/en/papers/<slug>.md`: same frontmatter (translate title, description, banner), structure, headings, formulas and
    diagrams; translate prose only; never change numbers or math.
    Callouts: VI `**Câu hỏi sâu:**` / `**Bẫy thường gặp:**` / `**Bài học rút ra:**` → EN `**Deep question:**` / `**Common pitfalls:**` / `**Takeaway:**` (exact labels; the site styles them, see README).
-6. **Publish (Operator).** `git fetch origin && git merge --no-edit origin/main` into the guide branch (main may have moved; never rebase or force-push), then `npm run check` must pass on the VPS. Fast-forward `main` to the guide branch, push, confirm the page is live
-   (`curl -sf https://tungnguyenlam.github.io/paper-guides/papers/<slug>/` after the deploy), mark the queue item
-   done, and reply to the owner with both links.
+6. **Publish (Operator → GitHub Action).** `git fetch origin && git merge --no-edit origin/main` into the guide branch (never rebase or force-push),
+   `npm run check` on the VPS, push the **guide branch** (never push `main`). `.github/workflows/promote-guide.yml` then checks that
+   VI+EN exist, the branch contains main and `npm run check` passes, fast-forwards `main` and starts the deploy. Wait for
+   `curl -sf https://tungnguyenlam.github.io/paper-guides/papers/<slug>/` (poll ~every 60 s, up to 15 min); if it never goes live, read
+   `https://api.github.com/repos/tungnguyenlam/paper-guides/actions/runs?branch=guide/<id>&per_page=3` and report. Then mark the
+   queue item done and reply to the owner with both links.
 
 ## Rules
 
